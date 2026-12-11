@@ -90,9 +90,9 @@
   <section class="bg-white" style="padding-top:64px; padding-bottom:80px;">
     <div class="legal-content">
 
-      <span class="last-updated">Last updated: November 14, 2026</span>
+      <span class="last-updated">Last updated: December 11, 2026</span>
 
-      <p>LotteryTrack (operated by Foundr Technologies LLC) is a mobile app that lottery retailers use to track scratch-off inventory and close out each day. We send text messages only to LotteryTrack account holders who opt in inside the app. We never text numbers we did not collect this way, and we never buy or rent phone lists.</p>
+      <p>LotteryTrack (operated by Foundr Technologies LLC) is a mobile app that lottery retailers use to track scratch-off inventory and close out each day. We send text messages — such as missed-close alerts, app update notices, and daily key-metrics summaries — only to LotteryTrack account holders who opt in inside the app. We never text numbers we did not collect this way, and we never buy or rent phone lists.</p>
 
       <div class="legal-divider"></div>
 
@@ -110,16 +110,8 @@
 
       <div class="optin-mock" aria-label="Recreation of the LotteryTrack Settings opt-in section">
         <div class="mock-head">LotteryTrack app · Settings</div>
-        <div class="mock-label">Mobile phone number (optional)</div>
-        <div class="mock-input">(555) 123-4567</div>
-
-        <div class="optin-row">
-          <div class="optin-box" aria-hidden="true"></div>
-          <div>
-            <strong>Text message offers (optional)</strong>
-            <span>Yes, text me tips, updates, and offers from LotteryTrack. Consent is not a condition of using LotteryTrack. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe or HELP for help. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</span>
-          </div>
-        </div>
+        <div class="mock-label"><label for="optin-phone">Mobile phone number (optional)</label></div>
+        <input type="tel" id="optin-phone" class="mock-input" placeholder="(555) 123-4567" autocomplete="tel" style="width:100%;box-sizing:border-box;display:block;">
 
         <div class="optin-row">
           <div class="optin-box" aria-hidden="true"></div>
@@ -159,7 +151,6 @@
         <li><strong>Missed close alerts:</strong> only when your store misses an expected daily close.</li>
         <li><strong>App update notices:</strong> only when a new version of the app is available.</li>
         <li><strong>Daily key metrics text:</strong> up to 1 message per day.</li>
-        <li><strong>Text message offers:</strong> frequency varies.</li>
       </ul>
       <p>Msg &amp; data rates may apply.</p>
 

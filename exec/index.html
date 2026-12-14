@@ -192,9 +192,85 @@
   .toast .toast-close{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:16px;padding:0 0 0 8px;line-height:1}
   .toast .toast-close:hover{color:var(--text)}
 
-  /* Responsive */
-  @media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.kpi-grid.five{grid-template-columns:repeat(3,1fr)}.grid-2,.grid-2-wide-left,.costs-grid,.compare-grid{grid-template-columns:1fr}}
-  @media(max-width:640px){.kpi-grid,.kpi-grid.five{grid-template-columns:1fr}.header{flex-direction:column;align-items:flex-start}.donut-wrap{flex-direction:column;align-items:flex-start}.funnel-bar{padding:0 12px;height:40px}.funnel-bar .funnel-name{font-size:12px}.funnel-bar .funnel-count{font-size:14px}}
+  /* Responsive — tablet */
+  @media(max-width:1100px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .kpi-grid.five{grid-template-columns:repeat(3,1fr)}
+    .grid-2,.grid-2-wide-left,.costs-grid,.compare-grid{grid-template-columns:1fr}
+  }
+
+  /* Responsive — mobile */
+  @media(max-width:640px){
+    .container{padding:16px 12px}
+
+    .header h1{font-size:20px}
+    .header{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:20px}
+    .header-right{width:100%;justify-content:space-between}
+    .auto-badge{font-size:10px;padding:2px 8px}
+
+    .section-title{margin:24px 0 12px}
+    .section-title h2{font-size:16px}
+
+    .kpi-grid,.kpi-grid.five{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi-card{padding:14px;border-radius:10px}
+    .kpi-label{font-size:11px;margin-bottom:4px}
+    .kpi-value{font-size:22px}
+    .kpi-sub{font-size:11px}
+
+    .card{padding:16px;border-radius:10px;margin-bottom:14px}
+    .card h3{font-size:14px;margin-bottom:12px}
+
+    .funnel-bar{padding:0 10px;height:38px}
+    .funnel-bar .funnel-name{font-size:11px}
+    .funnel-bar .funnel-count{font-size:13px}
+    .funnel-arrow{font-size:10px;padding:1px 0}
+    .funnel-arrow .conv-rate{font-size:11px}
+
+    .donut-wrap{flex-direction:column;align-items:center;gap:16px}
+    .donut-chart{width:140px;height:140px}
+    .donut-chart::after{width:76px;height:76px}
+    .donut-center .donut-total{font-size:20px}
+    .donut-center .donut-label{font-size:10px}
+    .donut-legend{min-width:unset;width:100%}
+    .legend-item{gap:8px}
+    .legend-text{font-size:12px}
+    .legend-count{font-size:13px}
+
+    .compare-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .compare-card{padding:14px}
+    .compare-card .compare-value{font-size:26px}
+    .compare-card .compare-label{font-size:10px}
+
+    .target-header{flex-direction:column;align-items:flex-start;gap:8px}
+    .target-input{width:80px;font-size:12px;padding:4px 8px}
+    .target-stats{flex-direction:column;gap:4px;font-size:11px}
+    .progress-track{height:24px}
+    .progress-label{font-size:11px}
+
+    .h-bar-label{width:50px;font-size:11px}
+    .h-bar-track{height:18px}
+    .h-bar-count{font-size:12px}
+
+    .costs-grid{grid-template-columns:1fr;gap:12px}
+    .cost-row{padding:8px 0}
+    .cost-label{font-size:12px}
+    .cost-input{width:100px;font-size:12px;padding:5px 8px}
+    .profit-row{padding:10px 0}
+    .profit-label{font-size:13px}
+    .profit-value{font-size:18px}
+
+    .data-table th{font-size:10px;padding:8px 6px}
+    .data-table td{font-size:12px;padding:8px 6px}
+
+    .toast-container{top:10px;right:10px;left:10px;max-width:none}
+    .toast{padding:10px 14px;font-size:13px}
+
+    .missed-list{margin-top:8px;padding-top:6px}
+    .missed-label{font-size:10px}
+    .missed-item{font-size:11px}
+
+    .error-banner{font-size:13px;padding:10px 14px}
+  }
 </style>
 </head>
 <body>

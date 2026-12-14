@@ -305,38 +305,7 @@
   <div id="errorBanner" class="error-banner" style="display:none"></div>
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- SECTION 1: USER BASE & FUNNEL                                  -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <div class="section-title">
-    <div class="section-icon users">&#128101;</div>
-    <h2>User Base & Funnel</h2>
-  </div>
-
-  <div class="card">
-    <h3>Acquisition Funnel</h3>
-    <div id="funnelChart" class="funnel"></div>
-  </div>
-
-  <div class="grid-2-wide-left">
-    <div class="card">
-      <h3>Recent Signups (Last 7 Days)</h3>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr><th>Date</th><th>Email</th><th>Phone</th><th>SMS</th><th>Store</th><th>State</th></tr>
-          </thead>
-          <tbody id="signupsBody"></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Stores by State</h3>
-      <div id="stateBreakdown"></div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- SECTION 2: REVENUE & FINANCIALS                                -->
+  <!-- SECTION 1: REVENUE & FINANCIALS                                -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <div class="section-title">
     <div class="section-icon revenue">&#128176;</div>
@@ -522,6 +491,45 @@
           <div class="kpi-value" id="totalStoresUsers">--</div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECTION 3: USER BASE & FUNNEL                                  -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="section-title">
+    <div class="section-icon users">&#128101;</div>
+    <h2>User Base & Funnel</h2>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Acquisition Funnel</h3>
+      <div id="funnelChart" class="funnel"></div>
+    </div>
+    <div class="card">
+      <h3>Stores by State</h3>
+      <div id="stateBreakdown"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECTION 4: RECENT SIGNUPS                                      -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="section-title">
+    <div class="section-icon users">&#128221;</div>
+    <h2>Recent Signups</h2>
+  </div>
+
+  <div class="card">
+    <h3>Last 7 Days</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Date</th><th>Email</th><th>Phone</th><th>SMS</th><th>Store</th><th>State</th></tr>
+        </thead>
+        <tbody id="signupsBody"></tbody>
+      </table>
     </div>
   </div>
 

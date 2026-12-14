@@ -211,7 +211,7 @@
     .section-title{margin:24px 0 12px}
     .section-title h2{font-size:16px}
 
-    .kpi-grid,.kpi-grid.five{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi-grid,.kpi-grid.five{grid-template-columns:1fr 1fr !important;gap:10px}
     .kpi-card{padding:14px;border-radius:10px}
     .kpi-label{font-size:11px;margin-bottom:4px}
     .kpi-value{font-size:22px}
@@ -368,6 +368,77 @@
     </div>
   </div>
 
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- DAILY CLOSE METRICS                                             -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="section-title">
+    <div class="section-icon closes">&#128200;</div>
+    <h2>Daily Close Metrics</h2>
+  </div>
+
+  <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi-card green">
+      <div class="kpi-label">Closes Last Night</div>
+      <div class="kpi-value" id="closesLastNight">--</div>
+      <div class="kpi-sub" id="closesLastNightSub"></div>
+      <div class="missed-list" id="missedClosesList"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">OCR Usage (30d)</div>
+      <div class="kpi-value navy" id="ocrUsage">--</div>
+      <div class="kpi-sub" id="ocrUsageSub"></div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Avg Sessions/Store (30d)</div>
+      <div class="kpi-value blue" id="avgSessions">--</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">New Stores This Month</div>
+      <div class="kpi-value" id="newStoresMonth">--</div>
+      <div class="kpi-sub" id="newStoresMonthSub"></div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Trial Conversion (60d)</div>
+      <div class="kpi-value amber" id="trialConversion">--</div>
+      <div class="kpi-sub" id="trialConversionSub"></div>
+    </div>
+    <div class="kpi-card cyan">
+      <div class="kpi-label">Total Closes (All Time)</div>
+      <div class="kpi-value" id="totalCloses" style="color:var(--cyan-600)">--</div>
+      <div class="kpi-sub" id="totalClosesSub"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Top 10 Most Active Stores (30d Closes)</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>#</th><th>Store</th><th>State</th><th style="text-align:right">Closes</th></tr>
+          </thead>
+          <tbody id="topStoresBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="kpi-grid" style="grid-template-columns:1fr 1fr">
+        <div class="kpi-card">
+          <div class="kpi-label">Active Stores</div>
+          <div class="kpi-value navy" id="activeStores">--</div>
+          <div class="kpi-sub" id="activeStoresSub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Stores / Users</div>
+          <div class="kpi-value" id="totalStoresUsers">--</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SUBSCRIPTION & COSTS                                            -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
   <div class="grid-2">
     <div class="card">
       <h3>Subscription Breakdown</h3>
@@ -428,69 +499,6 @@
         </thead>
         <tbody id="mrrBody"></tbody>
       </table>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- SECTION 3: DAILY CLOSE METRICS                                 -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <div class="section-title">
-    <div class="section-icon closes">&#128200;</div>
-    <h2>Daily Close Metrics</h2>
-  </div>
-
-  <div class="kpi-grid five">
-    <div class="kpi-card green">
-      <div class="kpi-label">Closes Last Night</div>
-      <div class="kpi-value" id="closesLastNight">--</div>
-      <div class="kpi-sub" id="closesLastNightSub"></div>
-      <div class="missed-list" id="missedClosesList"></div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">OCR Usage (30d)</div>
-      <div class="kpi-value navy" id="ocrUsage">--</div>
-      <div class="kpi-sub" id="ocrUsageSub"></div>
-    </div>
-    <div class="kpi-card blue">
-      <div class="kpi-label">Avg Sessions/Store (30d)</div>
-      <div class="kpi-value blue" id="avgSessions">--</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">New Stores This Month</div>
-      <div class="kpi-value" id="newStoresMonth">--</div>
-      <div class="kpi-sub" id="newStoresMonthSub"></div>
-    </div>
-    <div class="kpi-card amber">
-      <div class="kpi-label">Trial Conversion (60d)</div>
-      <div class="kpi-value amber" id="trialConversion">--</div>
-      <div class="kpi-sub" id="trialConversionSub"></div>
-    </div>
-  </div>
-
-  <div class="grid-2">
-    <div class="card">
-      <h3>Top 10 Most Active Stores (30d Closes)</h3>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr><th>#</th><th>Store</th><th>State</th><th style="text-align:right">Closes</th></tr>
-          </thead>
-          <tbody id="topStoresBody"></tbody>
-        </table>
-      </div>
-    </div>
-    <div>
-      <div class="kpi-grid" style="grid-template-columns:1fr 1fr">
-        <div class="kpi-card">
-          <div class="kpi-label">Active Stores</div>
-          <div class="kpi-value navy" id="activeStores">--</div>
-          <div class="kpi-sub" id="activeStoresSub"></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Total Stores / Users</div>
-          <div class="kpi-value" id="totalStoresUsers">--</div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -817,6 +825,10 @@ function renderKPIs(d) {
 
   document.getElementById('totalStoresUsers').textContent =
     (d.total_stores || 0) + ' / ' + (d.total_users || 0);
+
+  var totalCloses = d.total_closes || 0;
+  document.getElementById('totalCloses').textContent = totalCloses.toLocaleString();
+  document.getElementById('totalClosesSub').textContent = 'across all stores';
 
   // Trial vs Converted cards
   var trialActive = d.subscriptions?.active_trial || 0;

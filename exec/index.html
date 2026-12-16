@@ -95,6 +95,7 @@
   .missed-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--red-600);font-weight:600;margin-bottom:4px}
   .missed-item{font-size:12px;color:var(--text-muted);padding:2px 0;display:flex;align-items:center;gap:6px}
   .missed-item::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red-500);flex-shrink:0}
+  .ftc-list .missed-item::before{background:var(--green-500)}
 
   /* Two column layout */
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
@@ -406,6 +407,12 @@
       <div class="kpi-label">Total Closes (All Time)</div>
       <div class="kpi-value" id="totalCloses" style="color:var(--cyan-600)">--</div>
       <div class="kpi-sub" id="totalClosesSub"></div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">First Time Closers</div>
+      <div class="kpi-value" id="firstTimeClosers" style="color:var(--green-700)">--</div>
+      <div class="kpi-sub" id="firstTimeClosersSub"></div>
+      <div class="missed-list ftc-list" id="firstTimeClosersList"></div>
     </div>
   </div>
 
@@ -829,6 +836,19 @@ function renderKPIs(d) {
   var totalCloses = d.total_closes || 0;
   document.getElementById('totalCloses').textContent = totalCloses.toLocaleString();
   document.getElementById('totalClosesSub').textContent = 'across all stores';
+
+  var ftc = d.first_time_closers || [];
+  document.getElementById('firstTimeClosers').textContent = ftc.length;
+  document.getElementById('firstTimeClosersSub').textContent = ftc.length === 0 ? 'last night' : 'last night';
+  var ftcList = document.getElementById('firstTimeClosersList');
+  if (ftc.length > 0) {
+    ftcList.innerHTML = '<div class="missed-label" style="color:var(--green-700)">New closers</div>' +
+      ftc.map(function(s) {
+        return '<div class="missed-item">' + s.name + (s.state ? ' <span style="color:var(--text-dim);font-size:11px">(' + s.state + ')</span>' : '') + '</div>';
+      }).join('');
+  } else {
+    ftcList.innerHTML = '';
+  }
 
   // Trial vs Converted cards
   var trialActive = d.subscriptions?.active_trial || 0;

@@ -503,11 +503,11 @@
   </div>
 
   <div class="card">
-    <h3>MRR Breakdown by Store</h3>
+    <h3>Lifetime Revenue by Store</h3>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
-          <tr><th>Store</th><th>Provider</th><th>Plan</th><th style="text-align:right">MRR</th></tr>
+          <tr><th>Store</th><th>Provider</th><th>Plan</th><th style="text-align:right">Lifetime Revenue</th></tr>
         </thead>
         <tbody id="mrrBody"></tbody>
       </table>
@@ -954,19 +954,19 @@ function renderTopStores(stores) {
 }
 
 // --- MRR breakdown table ---
-function renderMrrBreakdown(breakdown) {
+function renderLifetimeRevenue(breakdown) {
   var body = document.getElementById('mrrBody');
   if (!breakdown || breakdown.length === 0) {
     body.innerHTML = '<tr><td colspan="4" class="empty-state">No paying subscribers</td></tr>';
     return;
   }
-  var sorted = breakdown.slice().sort(function(a, b) { return b.mrr_cents - a.mrr_cents; });
+  var sorted = breakdown.slice().sort(function(a, b) { return b.lifetime_revenue - a.lifetime_revenue; });
   body.innerHTML = sorted.map(function(s) {
     return '<tr>' +
       '<td>' + (s.store_name || '--') + '</td>' +
       '<td>' + (s.provider || 'none') + '</td>' +
       '<td>' + (s.is_annual ? 'Annual' : 'Monthly') + '</td>' +
-      '<td style="font-weight:600;color:var(--green-600);text-align:right">' + fmt$(s.mrr_cents) + '</td>' +
+      '<td style="font-weight:600;color:var(--green-600);text-align:right">$' + Number(s.lifetime_revenue).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</td>' +
     '</tr>';
   }).join('');
 }
@@ -979,7 +979,7 @@ function renderAll(d) {
   renderStateBreakdown(d.stores_by_state);
   renderSignups(d.recent_signups);
   renderTopStores(d.top_stores);
-  renderMrrBreakdown(d.mrr?.breakdown);
+  renderLifetimeRevenue(d.store_lifetime_revenue);
   updateProfit();
   updateTarget((d.mrr?.total_cents || 0) / 100);
   checkForNewCloses(d.recent_closes_today);

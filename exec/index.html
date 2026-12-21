@@ -507,9 +507,21 @@
     <div class="table-wrap">
       <table class="data-table">
         <thead>
-          <tr><th>Store</th><th>Provider</th><th>Plan</th><th style="text-align:right">Lifetime Revenue</th></tr>
+          <tr><th>Store</th><th>Provider</th><th>Plan</th><th>Status</th><th style="text-align:right">Lifetime Revenue</th></tr>
         </thead>
         <tbody id="mrrBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Trial Stores — Upcoming Conversions</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Store</th><th>State</th><th>Trial Started</th><th>Trial Ends</th><th style="text-align:right">Days Left</th></tr>
+        </thead>
+        <tbody id="trialStoresBody"></tbody>
       </table>
     </div>
   </div>
@@ -957,16 +969,49 @@ function renderTopStores(stores) {
 function renderLifetimeRevenue(breakdown) {
   var body = document.getElementById('mrrBody');
   if (!breakdown || breakdown.length === 0) {
-    body.innerHTML = '<tr><td colspan="4" class="empty-state">No paying subscribers</td></tr>';
+    body.innerHTML = '<tr><td colspan="5" class="empty-state">No paying subscribers</td></tr>';
     return;
   }
   var sorted = breakdown.slice().sort(function(a, b) { return b.lifetime_revenue - a.lifetime_revenue; });
   body.innerHTML = sorted.map(function(s) {
+    var statusCls = s.status === 'active' ? 'yes' : 'no';
+    var statusLabel = s.status === 'active' ? 'Active' : (s.status === 'expired' ? 'Expired' : (s.status || '--'));
     return '<tr>' +
       '<td>' + (s.store_name || '--') + '</td>' +
       '<td>' + (s.provider || 'none') + '</td>' +
       '<td>' + (s.is_annual ? 'Annual' : 'Monthly') + '</td>' +
+      '<td><span class="badge ' + statusCls + '">' + statusLabel + '</span></td>' +
       '<td style="font-weight:600;color:var(--green-600);text-align:right">$' + Number(s.lifetime_revenue).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+function renderTrialStores(trials) {
+  var body = document.getElementById('trialStoresBody');
+  if (!trials || trials.length === 0) {
+    body.innerHTML = '<tr><td colspan="5" class="empty-state">No active trials</td></tr>';
+    return;
+  }
+  var now = new Date();
+  body.innerHTML = trials.map(function(t) {
+    var started = t.created_at ? new Date(t.created_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : '--';
+    var ends = t.trial_ends ? new Date(t.trial_ends).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : '--';
+    var daysLeft = '--';
+    var daysColor = 'var(--text)';
+    if (t.trial_ends) {
+      var diff = Math.ceil((new Date(t.trial_ends) - now) / (1000 * 60 * 60 * 24));
+      daysLeft = diff;
+      if (diff <= 0) { daysLeft = 'Expired'; daysColor = 'var(--red-600)'; }
+      else if (diff <= 3) { daysColor = 'var(--red-600)'; }
+      else if (diff <= 7) { daysColor = 'var(--amber-600)'; }
+      else { daysColor = 'var(--green-600)'; }
+    }
+    return '<tr>' +
+      '<td>' + (t.store_name || '--') + '</td>' +
+      '<td>' + (t.state ? '<span class="badge state">' + t.state + '</span>' : '--') + '</td>' +
+      '<td>' + started + '</td>' +
+      '<td>' + ends + '</td>' +
+      '<td style="font-weight:600;text-align:right;color:' + daysColor + '">' + daysLeft + '</td>' +
     '</tr>';
   }).join('');
 }
@@ -980,6 +1025,7 @@ function renderAll(d) {
   renderSignups(d.recent_signups);
   renderTopStores(d.top_stores);
   renderLifetimeRevenue(d.store_lifetime_revenue);
+  renderTrialStores(d.trial_stores);
   updateProfit();
   updateTarget((d.mrr?.total_cents || 0) / 100);
   checkForNewCloses(d.recent_closes_today);

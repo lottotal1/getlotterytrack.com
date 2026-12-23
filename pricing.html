@@ -88,7 +88,7 @@
       <div class="pricing-toggle-wrapper fade-in-up">
         <div class="pricing-toggle">
           <button class="pricing-toggle-btn active" id="toggle-monthly" onclick="setBilling('monthly')">Monthly</button>
-          <button class="pricing-toggle-btn" id="toggle-annual" onclick="setBilling('annual')">Annual <span class="pricing-toggle-save">— Save 20%</span></button>
+          <button class="pricing-toggle-btn" id="toggle-annual" onclick="setBilling('annual')">Annual <span class="pricing-toggle-save">— Save 17%</span></button>
         </div>
       </div>
 
@@ -100,7 +100,7 @@
           <p class="pricing-name">Starter</p>
           <div class="pricing-price" id="starter-price">$14.99<span>/mo</span></div>
           <p class="pricing-per">per store</p>
-          <p class="pricing-annual-note" id="starter-annual-note">Billed $143.88/yr</p>
+          <p class="pricing-annual-note" id="starter-annual-note">Billed $150/yr</p>
           <p class="pricing-tagline">Everything you need to close faster every night</p>
 
           <ul class="pricing-features">
@@ -122,9 +122,9 @@
         <!-- MULTI-STORE -->
         <div class="pricing-card fade-in-up" id="multistore-card">
           <p class="pricing-name">Multi-Store</p>
-          <div class="pricing-price" id="multistore-price">$12.99<span>/mo</span></div>
+          <div class="pricing-price" id="multistore-price">$14.99<span>/mo</span></div>
           <p class="pricing-per">per store (2+ stores)</p>
-          <p class="pricing-annual-note" id="multistore-annual-note">Billed $124.68/yr per store</p>
+          <p class="pricing-annual-note" id="multistore-annual-note">$150/yr flat — all stores included</p>
           <p class="pricing-tagline">For owners managing multiple locations</p>
 
           <ul class="pricing-features">
@@ -375,8 +375,8 @@
     // Billing toggle
     var billingMode = 'monthly';
     var prices = {
-      monthly: { starter: '$14.99', multistore: '$12.99', starterNote: '', multistoreNote: '' },
-      annual:  { starter: '$11.99', multistore: '$10.39', starterNote: 'Billed $143.88/yr', multistoreNote: 'Billed $124.68/yr per store' }
+      monthly: { starter: '$14.99', starterSuffix: '/mo', multistore: '$14.99', multistoreSuffix: '/mo', starterNote: '', multistoreNote: '' },
+      annual:  { starter: '$12.50', starterSuffix: '/mo', multistore: '$150', multistoreSuffix: '/yr', starterNote: 'Billed $150/yr', multistoreNote: 'Flat — all stores included' }
     };
 
     function setBilling(mode) {
@@ -385,13 +385,15 @@
       document.getElementById('toggle-annual').classList.toggle('active', mode === 'annual');
 
       var p = prices[mode];
-      document.getElementById('starter-price').innerHTML = p.starter + '<span>/mo</span>';
-      document.getElementById('multistore-price').innerHTML = p.multistore + '<span>/mo</span>';
+      document.getElementById('starter-price').innerHTML = p.starter + '<span>' + p.starterSuffix + '</span>';
+      document.getElementById('multistore-price').innerHTML = p.multistore + '<span>' + p.multistoreSuffix + '</span>';
 
       var starterNote = document.getElementById('starter-annual-note');
       var multistoreNote = document.getElementById('multistore-annual-note');
+      var multistorePer = document.querySelector('#multistore-card .pricing-per');
       starterNote.style.display = mode === 'annual' ? 'block' : 'none';
       multistoreNote.style.display = mode === 'annual' ? 'block' : 'none';
+      if (multistorePer) multistorePer.textContent = mode === 'annual' ? 'for all your stores' : 'per store (2+ stores)';
 
       // Show/hide Best Value badge on multi-store card
       var existingBadge = document.querySelector('.best-value-badge');

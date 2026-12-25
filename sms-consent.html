@@ -15,9 +15,10 @@
     }
     .optin-mock .mock-head { font-size: 13px; color: #6b7785; margin-bottom: 12px; text-align: center; }
     .optin-mock .mock-label { font-size: 13px; font-weight: 700; color: #1C2A39; margin-bottom: 6px; }
-    .optin-mock .mock-input {
+    .optin-mock .mock-input-static {
       background: #fff; border: 1px solid #cfd8e3; border-radius: 10px; padding: 10px 12px;
-      font-size: 15px; color: #1C2A39; margin-bottom: 12px;
+      font-size: 15px; color: #aab4bf; margin-bottom: 12px; pointer-events: none;
+      user-select: none;
     }
     .optin-row {
       display: flex; align-items: flex-start; gap: 10px; background: #fff;
@@ -31,6 +32,10 @@
     .optin-row span { font-size: 12px; color: #555; line-height: 1.45; }
     .optin-row a { color: #1C2A39; text-decoration: underline; }
     .optin-note { font-size: 12px; color: #6b7785; text-align: center; margin-top: 4px; }
+    .optin-collected-note {
+      font-size: 12px; color: #2E7D5B; background: #eaf4ef; border: 1px solid #b6ddc9;
+      border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; text-align: center;
+    }
     .sms-bubble {
       background: #e9edf2; color: #1C2A39; border-radius: 16px; padding: 10px 14px;
       font-size: 14px; line-height: 1.45; margin: 8px 0 14px; max-width: 520px;
@@ -90,7 +95,7 @@
   <section class="bg-white" style="padding-top:64px; padding-bottom:80px;">
     <div class="legal-content">
 
-      <span class="last-updated">Last updated: December 11, 2026</span>
+      <span class="last-updated">Last updated: December 25, 2026</span>
 
       <p>LotteryTrack (operated by Foundr Technologies LLC) is a mobile app that lottery retailers use to track scratch-off inventory and close out each day. We send text messages — such as missed-close alerts, app update notices, and daily key-metrics summaries — only to LotteryTrack account holders who opt in inside the app. We never text numbers we did not collect this way, and we never buy or rent phone lists.</p>
 
@@ -106,20 +111,13 @@
       <p>Consent to receive text messages is not a condition of using LotteryTrack or of any purchase.</p>
 
       <h2>What the opt-in looks like in the app</h2>
-      <p>This is the exact wording shown in the app's Settings screen:</p>
+      <p>Phone numbers are collected inside the LotteryTrack mobile app — the illustration below shows the exact opt-in screen in Settings. This page is not a sign-up form; it documents the opt-in process.</p>
 
-      <div class="optin-mock" aria-label="Recreation of the LotteryTrack Settings opt-in section">
-        <div class="mock-head">LotteryTrack app · Settings</div>
-        <div class="mock-label"><label for="optin-phone">Mobile phone number (optional)</label></div>
-        <input type="tel" id="optin-phone" class="mock-input" placeholder="(555) 123-4567" autocomplete="tel" style="width:100%;box-sizing:border-box;display:block;">
-
-        <div class="optin-row">
-          <div class="optin-box" aria-hidden="true"></div>
-          <div>
-            <strong>Text message offers (optional)</strong>
-            <span>Yes, text me tips, updates, and offers from LotteryTrack. Consent is not a condition of using LotteryTrack. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe or HELP for help. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</span>
-          </div>
-        </div>
+      <div class="optin-mock" aria-label="Illustration of the LotteryTrack Settings opt-in section — not an interactive form" role="img">
+        <div class="mock-head">LotteryTrack app · Settings (illustration)</div>
+        <div class="mock-label">Mobile phone number (optional)</div>
+        <div class="mock-input-static" aria-hidden="true">(555) 123-4567</div>
+        <div class="optin-collected-note">&#10003; Phone number is entered and saved inside the app</div>
 
         <div class="optin-row">
           <div class="optin-box" aria-hidden="true"></div>
@@ -159,7 +157,6 @@
         <li><strong>Missed close alerts:</strong> only when your store misses an expected daily close.</li>
         <li><strong>App update notices:</strong> only when a new version of the app is available.</li>
         <li><strong>Daily key metrics text:</strong> up to 1 message per day.</li>
-        <li><strong>Text message offers:</strong> frequency varies.</li>
       </ul>
       <p>Msg &amp; data rates may apply.</p>
 

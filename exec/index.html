@@ -96,6 +96,16 @@
   .missed-item{font-size:12px;color:var(--text-muted);padding:2px 0;display:flex;align-items:center;gap:6px}
   .missed-item::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red-500);flex-shrink:0}
   .ftc-list .missed-item::before{background:var(--green-500)}
+  .closer-item{font-size:12px;font-weight:600;padding:2px 0;display:flex;align-items:center;gap:6px}
+  .closer-item::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
+  .closer-item.open{color:var(--red-600)}
+  .closer-item.open::before{background:var(--red-500)}
+  .closer-item.done{color:var(--green-700)}
+  .closer-item.done::before{background:var(--green-500)}
+  .closer-item .closer-state{color:var(--text-dim);font-size:11px;font-weight:400}
+  .closer-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);font-weight:600;margin-bottom:4px}
+  .closer-label .open{color:var(--red-600)}
+  .closer-label .done{color:var(--green-700)}
 
   /* Two column layout */
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
@@ -103,12 +113,12 @@
 
   /* Funnel */
   .funnel{display:flex;flex-direction:column;gap:0}
-  .funnel-step{display:flex;align-items:center;gap:16px;position:relative}
-  .funnel-bar-wrap{flex:1;display:flex;justify-content:center}
-  .funnel-bar{height:48px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;transition:width .6s ease;position:relative}
-  .funnel-bar .funnel-name{font-size:14px;font-weight:600;white-space:nowrap}
-  .funnel-bar .funnel-count{font-size:18px;font-weight:700;white-space:nowrap}
-  .funnel-arrow{text-align:center;padding:2px 0;font-size:11px;color:var(--text-muted);font-weight:500}
+  .funnel-step{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px}
+  .funnel-name{font-size:14px;font-weight:600;color:var(--text);text-align:right;line-height:1.25}
+  .funnel-bar-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+  .funnel-bar{height:40px;border-radius:8px;flex-shrink:0;transition:width .6s ease}
+  .funnel-count{font-size:18px;font-weight:700;color:var(--primary-700);white-space:nowrap}
+  .funnel-arrow{padding:2px 0 2px 164px;font-size:11px;color:var(--text-muted);font-weight:500}
   .funnel-arrow .conv-rate{color:var(--primary-700);font-weight:700;font-size:13px}
 
   /* Subscription donut */
@@ -221,10 +231,11 @@
     .card{padding:16px;border-radius:10px;margin-bottom:14px}
     .card h3{font-size:14px;margin-bottom:12px}
 
-    .funnel-bar{padding:0 10px;height:38px}
-    .funnel-bar .funnel-name{font-size:11px}
-    .funnel-bar .funnel-count{font-size:13px}
-    .funnel-arrow{font-size:10px;padding:1px 0}
+    .funnel-step{grid-template-columns:96px 1fr;gap:8px}
+    .funnel-name{font-size:11px}
+    .funnel-bar{height:30px;border-radius:6px}
+    .funnel-count{font-size:13px}
+    .funnel-arrow{font-size:10px;padding:1px 0 1px 104px}
     .funnel-arrow .conv-rate{font-size:11px}
 
     .donut-wrap{flex-direction:column;align-items:center;gap:16px}
@@ -269,6 +280,8 @@
     .missed-list{margin-top:8px;padding-top:6px}
     .missed-label{font-size:10px}
     .missed-item{font-size:11px}
+    .closer-label{font-size:10px}
+    .closer-item{font-size:11px}
 
     .error-banner{font-size:13px;padding:10px 14px}
   }
@@ -689,6 +702,12 @@ function checkForNewCloses(currentCloses) {
   previousCloses = currentCloses;
 }
 
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+  });
+}
+
 // --- Funnel ---
 function renderFunnel(funnel) {
   var container = document.getElementById('funnelChart');
@@ -706,13 +725,15 @@ function renderFunnel(funnel) {
   var html = '';
   steps.forEach(function(step, i) {
     var count = funnel[step.key] || 0;
-    var widthPct = Math.max(Math.round(count / maxCount * 100), 8);
+    // Bar shows proportion only; the label sits in its own column to the left
+    // and the count just past the bar's end, so neither is ever clipped.
+    var widthPct = Math.min(Math.max(count / maxCount * 100, 2), 100);
     html += '<div class="funnel-step">';
+    html += '<div class="funnel-name">' + step.label + '</div>';
     html += '<div class="funnel-bar-wrap">';
-    html += '<div class="funnel-bar" style="width:' + widthPct + '%;background:' + step.color + '">';
-    html += '<span class="funnel-name" style="color:' + step.textColor + '">' + step.label + '</span>';
-    html += '<span class="funnel-count" style="color:' + step.textColor + '">' + count + '</span>';
-    html += '</div></div></div>';
+    html += '<div class="funnel-bar" style="width:calc((100% - 64px) * ' + (widthPct / 100).toFixed(4) + ');background:' + step.color + ';' + (step.key === 'account_created' ? 'border:1px solid var(--border)' : '') + '"></div>';
+    html += '<span class="funnel-count">' + count + '</span>';
+    html += '</div></div>';
     if (i < steps.length - 1) {
       var next = funnel[steps[i + 1].key] || 0;
       var convRate = count > 0 ? Math.round(next / count * 100) : 0;
@@ -802,8 +823,22 @@ function renderKPIs(d) {
   document.getElementById('closesLastNightSub').textContent = closePct + '% of expected';
 
   var missedList = document.getElementById('missedClosesList');
+  var closers = Array.isArray(d.expected_closers) ? d.expected_closers : null;
   var missed = d.missed_closes || [];
-  if (missed.length > 0) {
+  if (closers && closers.length > 0) {
+    // Full expected-closer list: not yet closed (red) first, then closed (green)
+    var openCount = closers.filter(function(c) { return !c.closed; }).length;
+    var doneCount = closers.length - openCount;
+    missedList.innerHTML =
+      '<div class="closer-label">Expected closers · <span class="open">' + openCount + ' not closed</span> · <span class="done">' + doneCount + ' closed</span></div>' +
+      closers.map(function(c) {
+        return '<div class="closer-item ' + (c.closed ? 'done' : 'open') + '">' + esc(c.name) +
+          (c.state ? ' <span class="closer-state">(' + esc(c.state) + ')</span>' : '') + '</div>';
+      }).join('');
+  } else if (closers) {
+    missedList.innerHTML = '';
+  } else if (missed.length > 0) {
+    // Fallback for older get_dashboard_data() without expected_closers
     missedList.innerHTML = '<div class="missed-label">Missed (' + missed.length + ')</div>' +
       missed.map(function(m) {
         return '<div class="missed-item">' + m.name + (m.state ? ' <span style="color:var(--text-dim);font-size:11px">(' + m.state + ')</span>' : '') + '</div>';
